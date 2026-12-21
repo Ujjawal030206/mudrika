@@ -1,0 +1,4 @@
+* text=auto
+# Its fingerprint is recorded in the results, so keep it byte for byte.
+data/hard_attacks.json -text
+*.png binary

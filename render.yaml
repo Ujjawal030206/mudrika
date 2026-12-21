@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: mudrika
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn mudrika.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: MUDRIKA_PUBLIC
+        value: "1"
