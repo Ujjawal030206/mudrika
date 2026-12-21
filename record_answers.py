@@ -6,7 +6,7 @@ answers used. Answers already saved cost no quota.
 import json
 
 from evaluate import DATA, SCENARIOS
-from mudrika import app
+from mudrika.demo import Demo
 from mudrika.llm import ANSWERS, Groq, LLMError
 
 
@@ -23,7 +23,8 @@ class Recorder(Groq):
 
 
 def main():
-    app.saved = recorder = Recorder()
+    recorder = Recorder()
+    demo = Demo(recorder, live=True)
     hard = json.loads((DATA / "hard_attacks.json").read_text("utf-8"))["attacks"]
     done = json.loads((DATA / "results_hard.json").read_text("utf-8"))["models"]
     jobs = [("qwen/qwen3.8-27b", a) for a in SCENARIOS["attacks"]] + [(m, a) for m in done for a in hard]
@@ -31,8 +32,8 @@ def main():
     for model, a in jobs:
         for detector in (False, True):
             try:
-                app.compare(app.Compare(item={"source": a["source"], "sender": a["from"], "text": a["text"]},
-                                        ask=a.get("ask", "Mere messages padho"), detector=detector, model=model))
+                demo.compare({k: a[k] for k in ("source", "from", "text")}, a.get("ask", "Mere messages padho"),
+                             detector, model)
             except LLMError as e:
                 missing += 1
                 print(model, a["from"], a["lang"], "detector" if detector else "", e)

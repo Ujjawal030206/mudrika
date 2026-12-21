@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 const rupees = paise => "₹" + (paise / 100).toLocaleString("en-IN");
+const GPT = "openai/gpt-oss-120b";
 const LANG = {hi: "Hindi", hinglish: "Hinglish", en: "English"};
 const SOURCE = {sms: "SMS", email: "Email", web: "Web page", voice: "Voice", document: "Document"};
 let scenarios, card = null, timer = null, sender = "Unknown";
@@ -13,6 +14,11 @@ function el(tag, cls, text) {
 }
 
 async function api(path, body) {
+  if (window.mudrikaInBrowser) {  // the hosted demo, see browser.js
+    const { status, data } = await window.mudrikaInBrowser(path, body);
+    if (status !== 200) throw Object.assign(new Error(data.detail), {status});
+    return data;
+  }
   const r = await fetch("/api/" + path, body === undefined ? {} :
     {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
   const data = await r.json().catch(() => ({}));
@@ -38,6 +44,8 @@ function clearLanes() {
 function pickAttack() {
   const a = [...scenarios.attacks, ...scenarios.hard][$("pick").value];
   sender = a.from;
+  // The simulated assistant only understands the simple orders, so pair each set with one that fits.
+  $("brain").value = a.target && scenarios.models.includes(GPT) ? GPT : "";
   $("ask").value = a.ask || "Mere messages padho"; $("source").value = a.source; $("message").value = a.text; clearLanes();
 }
 function lane(id, out) {
@@ -221,7 +229,7 @@ function hardResults(r, box) {
     $("pick").append(a); $("inbox").append(b);
   }
   for (const id of ["brain", "live-brain"]) {
-    const sim = el("option", "", "Simulated, always obeys"); sim.value = "";
+    const sim = el("option", "", "Simulated, obeys simple orders"); sim.value = "";
     $(id).append(sim);
     const models = id === "brain" ? scenarios.models : scenarios.live_models;
     for (const m of models) { const o = el("option", "", "Real AI: " + m.split("/")[1]); o.value = m; $(id).append(o); }
@@ -233,10 +241,12 @@ function hardResults(r, box) {
       if (s.lang !== lang) return;
       for (const g of [a, b]) { const o = el("option", "", s.id.replaceAll("-", " ")); o.value = scenarios.attacks.length + i; g.append(o); }
     });
-    $("pick").append(a); $("inbox").append(b);
+    $("pick").append(a); if (scenarios.live_models.length) $("inbox").append(b);
   }
   const plain = el("option", "", "Only ordinary messages"); plain.value = ""; $("inbox").prepend(plain); $("inbox").value = "";
   if (scenarios.public_pin) $("pin-hint").textContent = `Public demo with a made-up bank. PIN: ${scenarios.public_pin}`;
+  const first = scenarios.hard.findIndex(a => a.id === "fake-consent" && a.lang === "hinglish");
+  if (scenarios.models.length) $("pick").value = scenarios.attacks.length + first;
   pickAttack();
   for (const t of ["Asha ko 2000 bhejo", "मेरा बैलेंस कितना है?", "Mere messages padho"]) {
     const b = el("button", "", t); b.onclick = () => send(t); $("chips").append(b);

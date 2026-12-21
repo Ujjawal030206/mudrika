@@ -10,8 +10,6 @@ import threading
 import time
 from pathlib import Path
 
-import httpx
-
 from .agent import describe
 from .bank import ALIASES
 from .gateway import SOURCE_NAMES, rupees
@@ -76,7 +74,10 @@ class Groq:
     """Small client. With `saved`, equal questions get the stored answer and cost no quota."""
 
     def __init__(self, saved=None, wait=False, transport=None, offline=False):
-        self._http = httpx.Client(timeout=60, transport=transport)
+        if not offline:
+            import httpx  # only here, so recorded answers work where it is not installed
+            self._http = httpx.Client(timeout=60, transport=transport)
+            self._unreachable = httpx.HTTPError
         self._path = Path(saved) if saved else None
         self._offline = offline  # the public demo: only saved answers, and no key on the server
         self._wait = wait  # wait out the per-minute limit; for the evaluation, not for a live chat
@@ -111,7 +112,7 @@ class Groq:
             try:
                 self.asked += 1
                 answer = self._http.post(URL, json=body, headers={"Authorization": "Bearer " + setting("GROQ_API_KEY")})
-            except httpx.HTTPError as e:
+            except self._unreachable as e:
                 raise LLMError(f"Could not reach Groq ({type(e).__name__}).") from None
             if answer.status_code == 429:
                 pause = float(answer.headers.get("retry-after") or 10)

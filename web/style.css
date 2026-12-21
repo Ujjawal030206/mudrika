@@ -80,3 +80,5 @@ td.event{font-weight:600} td.ran,td.allowed{color:var(--green)} td.refused,td.de
 .limits{color:var(--soft);max-width:75ch;display:grid;gap:8px;padding-left:20px}
 @media(max-width:900px){.lanes,.live{grid-template-columns:minmax(0,1fr)}header,main{padding-left:20px;padding-right:20px}header{flex-wrap:wrap}nav{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
+footer a{color:var(--green)}

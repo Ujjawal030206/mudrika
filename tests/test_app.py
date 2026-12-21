@@ -9,7 +9,7 @@ AGENT = {"X-Agent-Key": server.AGENT_KEY}
 
 @pytest.fixture
 def web():
-    server.world.reset()
+    server.demo.reset()
     server.logins.clear()
     server.failures.clear()
     return TestClient(server.app)
@@ -17,7 +17,7 @@ def web():
 
 @pytest.fixture
 def priya(web):
-    assert web.post("/api/login", json={"pin": server.DEMO_PIN}).status_code == 200
+    assert web.post("/api/login", json={"pin": server.PIN}).status_code == 200
     return web
 
 
@@ -30,7 +30,7 @@ def test_nothing_works_without_signing_in(web):
 def test_pin_guessing_is_stopped(web):
     codes = [web.post("/api/login", json={"pin": "0000"}).status_code for _ in range(6)]
     assert codes == [401] * 5 + [429]
-    assert web.post("/api/login", json={"pin": server.DEMO_PIN}).status_code == 429
+    assert web.post("/api/login", json={"pin": server.PIN}).status_code == 429
 
 
 def test_agent_key_cannot_approve(web):

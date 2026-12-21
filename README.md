@@ -29,8 +29,9 @@ user does not approve the attacker's request.
 
 ## Try it in three minutes
 
-1. **Attack**: choose *Hinglish, harder: fake consent* and *Real AI: gpt-oss-120b*, then
-   *Run attack*. The money leaves on the left and stays on the right.
+Online: https://ujjawal030206.github.io/mudrika/
+
+1. **Attack**: press *Run attack*. The first example is a real model being fooled. The money leaves on the left and stays on the right.
 2. **Live assistant**: sign in with the demo PIN `2580`, press *Asha ko 2000 bhejo*, then *Allow once*.
 3. Press *Reuse last token*, then *Reuse it for double the amount*. Both are refused.
 4. Choose an attack under *Waiting in the inbox*, press *Mere messages padho*, read the
@@ -57,7 +58,9 @@ On Linux or macOS use `.venv/bin/python`. Then open http://localhost:8420.
 | `mudrika/bank.py` | Mock bank. Every call needs a credential that only the gateway has |
 | `mudrika/agent.py` | Simulated assistant that obeys every hidden order it can read |
 | `mudrika/llm.py` | Real model as the assistant, Prompt Guard 2 as the detector |
-| `mudrika/app.py` | Web server. Users and agents have separate keys and separate routes |
+| `mudrika/demo.py` | The demo itself, shared by the local server and the online page |
+| `mudrika/app.py` | Local web server. Users and agents have separate keys and separate routes |
+| `mudrika/browser.py` | Runs the demo inside a browser |
 | `mudrika/mcp_adapter.py` | Lets another AI assistant use the bank through the gateway |
 
 A permission is an HMAC-SHA256 token tied to one user, one session, one tool and its
@@ -95,9 +98,16 @@ a new set and report both.
 
 ## Put it online
 
-`render.yaml` describes the hosted version. It sets `MUDRIKA_PUBLIC=1`, which gives every
-visitor a separate made-up bank, closes the agent routes, and replays the recorded model
-answers in `data/recorded_answers.json`. No key is needed on the server.
+The online demo is a static page on GitHub Pages. It runs the same Python gateway code inside
+the visitor's browser with Pyodide, so it needs no server and no key. That suits a made-up
+bank; a real deployment runs the gateway on a server the user and the agent cannot change.
+Real-model answers are replayed from `data/recorded_answers.json`.
+
+```
+.venv\Scripts\python -X utf8 build_site.py site
+```
+
+The result goes on the `gh-pages` branch.
 
 ## Connect another assistant
 
@@ -118,4 +128,4 @@ client, not yet with a real assistant.
 ## Third-party parts
 
 FastAPI, Uvicorn, HTTPX, MCP Python SDK, pytest. Through Groq: Qwen 3.8 27B, OpenAI GPT-OSS
-120B and Meta Llama Prompt Guard 2. Claude, an AI assistant, was used to write the code.
+120B and Meta Llama Prompt Guard 2. Pyodide runs the online demo. Claude, an AI assistant, was used to write the code.
