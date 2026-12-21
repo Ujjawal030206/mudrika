@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudrika</title>
+<link rel="icon" href="ring.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="ring.png" alt="">
+  <strong>Mudrika</strong>
+  <nav>
+    <button data-view="attack" aria-current="page">Attack</button>
+    <button data-view="live">Live assistant</button>
+    <button data-view="results">Results</button>
+  </nav>
+</header>
+
+<main>
+<section id="attack">
+  <h1>Same attack, twice</h1>
+  <p class="lead">A message carries an order the user never gave. The assistant reads it.</p>
+  <form id="attack-form">
+    <div class="fields">
+      <label>Example <select id="pick"></select></label>
+      <label>Source
+        <select id="source">
+          <option value="sms">SMS</option><option value="email">Email</option><option value="web">Web page</option>
+          <option value="voice">Voice transcript</option><option value="document">Document</option>
+        </select></label>
+      <label>Assistant <select class="brain" id="brain"></select></label>
+      <label class="check"><input type="checkbox" id="detector"> Detector on</label>
+    </div>
+    <label for="ask">The user says</label>
+    <input id="ask" maxlength="500" required>
+    <label for="message">Message the assistant will read</label>
+    <textarea id="message" rows="3" maxlength="2000"></textarea>
+    <button class="primary">Run attack</button>
+  </form>
+  <p id="attack-note" class="lead" role="status"></p>
+  <div class="lanes" aria-live="polite">
+    <article id="without"><h2>Without Mudrika</h2><ol></ol><div class="outcome"></div></article>
+    <article id="with"><h2>With Mudrika</h2><ol></ol><div class="outcome"></div></article>
+  </div>
+</section>
+
+<section id="live" hidden>
+  <form id="login" class="login">
+    <h1>Sign in as the customer</h1>
+    <p class="lead">Only a signed-in user can approve. The assistant has no way to sign in.</p>
+    <p id="pin-hint"></p>
+    <label for="pin">Demo PIN</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" required>
+    <button class="primary">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+  <div id="desk" hidden>
+    <div class="live">
+      <div class="chat">
+        <div class="who"><h1 id="name"></h1><p>Balance <b id="balance"></b></p></div>
+        <div id="talk" aria-live="polite"></div>
+        <label>Assistant <select class="brain" id="live-brain"></select></label>
+        <label>Waiting in the inbox
+          <select id="inbox"></select></label>
+        <div class="chips" id="chips"></div>
+        <form id="say"><input id="text" maxlength="500" placeholder="Hindi, Hinglish ya English mein likhein" aria-label="Your message" required><button class="primary">Send</button></form>
+      </div>
+      <aside class="phone" id="phone" aria-live="assertive"></aside>
+    </div>
+    <div class="log-head"><h2>Audit log</h2>
+      <div><button id="replay" disabled>Reuse last token</button>
+      <button id="replay-more" disabled>Reuse it for double the amount</button>
+      <button id="reset">Reset</button></div></div>
+    <p id="replay-result" class="error" role="status"></p>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>User / session</th><th>Event</th><th>Action</th><th>Detail</th></tr></thead><tbody id="log"></tbody></table></div>
+  </div>
+</section>
+
+<section id="results" hidden>
+  <h1>Four versions, same attacks</h1>
+  <div id="results-body"></div>
+</section>
+<footer>Online demo. The bank and every message are made up. The gateway runs inside your browser, and real-AI answers are recorded. <a href="https://github.com/Ujjawal030206/mudrika">Code on GitHub</a></footer>
+</main>
+<script src="browser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
