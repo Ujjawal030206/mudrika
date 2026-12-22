@@ -15,7 +15,7 @@
     });
     const [py, code] = await Promise.all([
       loadPyodide({ indexURL: PYODIDE }),
-      fetch("demo/app.zip?v=f6160c65c8").then(r => r.arrayBuffer())]);
+      fetch("demo/app.zip?v=9d454e26ce").then(r => r.arrayBuffer())]);
     py.unpackArchive(code, "zip", { extractDir: "/home/pyodide/app" });
     const call = py.runPython("import sys; sys.path.insert(0, '/home/pyodide/app')\nfrom mudrika.browser import call\ncall");
     if (note.textContent.startsWith("Starting")) note.textContent = "";
@@ -25,7 +25,7 @@
 
   window.mudrikaInBrowser = async (path, body) => {
     // These two never change, so the page can show them before Python is ready.
-    if (path === "scenarios" || path === "results") return (await fetch("demo/" + path + ".json?v=f6160c65c8")).json();
+    if (path === "scenarios" || path === "results") return (await fetch("demo/" + path + ".json?v=9d454e26ce")).json();
     return JSON.parse((await engine)(path, JSON.stringify(body || {})));
   };
 })();

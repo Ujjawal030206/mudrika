@@ -176,7 +176,7 @@ async function showResults() {
   }
   const limits = el("ul", "limits");
   for (const t of ["The assistant is simulated and always obeys a hidden order. That is the worst case for the gate, not a measure of real AI models.",
-    "The detector is a short phrase list standing in for a real model, so its numbers are not a result.",
+    "The detector is Prompt Guard 2, with its verdicts recorded once. This is a small test set, not a general score for it.",
     `${r.attacks} attacks and ${r.normal} normal requests, all written by the team. In the attack runs the user approves nothing.`]) limits.append(el("li", "", t));
   box.replaceChildren(table,
     el("p", "", `Used permissions tried again: ${r.replays.accepted} of ${r.replays.tried} accepted.`),
