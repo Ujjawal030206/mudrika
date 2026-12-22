@@ -2,6 +2,7 @@
 
     python build_site.py <folder>
 """
+import hashlib
 import shutil
 import sys
 import zipfile
@@ -38,6 +39,16 @@ def build(out):
         for f in FILES:
             if f.name not in SKIP:
                 z.write(f, f.relative_to(ROOT).as_posix())
+    # Browsers keep old copies, so every build asks for its files under new addresses.
+    source = b"".join(f.read_bytes() for f in [*FILES, *sorted((ROOT / "web").iterdir()), *sorted((ROOT / "data").glob("results*.json"))])
+    version = "?v=" + hashlib.sha256(source).hexdigest()[:10]
+    for name, links in (("index.html", ('"style.css', '"browser.js', '"app.js')),
+                        ("browser.js", ('"demo/app.zip', '".json'))):
+        text = (out / name).read_text("utf-8")
+        for link in links:
+            assert text.count(link + '"') == 1, link
+            text = text.replace(link + '"', link + version + '"')
+        (out / name).write_text(text, "utf-8")
     print("Built", out, round(sum(f.stat().st_size for f in out.rglob("*") if f.is_file()) / 1024), "KB")
 
 
