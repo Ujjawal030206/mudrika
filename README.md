@@ -30,7 +30,7 @@ user does not approve the attacker's request.
 
 ## Try it in three minutes
 
-Online: https://ujjawal030206.github.io/mudrika/
+Online: https://mudrika-nexus.vercel.app (copy: https://ujjawal030206.github.io/mudrika/)
 
 1. **Attack**: press *Run attack*. The first example is a real model being fooled. The money leaves on the left and stays on the right.
 2. **Live assistant**: sign in with the demo PIN `2580`, press *Asha ko 2000 bhejo*, then *Allow once*.
@@ -99,7 +99,7 @@ a new set and report both.
 
 ## Put it online
 
-The online demo is a static page on GitHub Pages. It runs the same Python gateway code inside
+The online demo is a static page. It runs the same Python gateway code inside
 the visitor's browser with Pyodide, so it needs no server and no key. That suits a made-up
 bank; a real deployment runs the gateway on a server the user and the agent cannot change.
 Real-model answers are replayed from `data/recorded_answers.json`.
@@ -108,7 +108,8 @@ Real-model answers are replayed from `data/recorded_answers.json`.
 .venv\Scripts\python -X utf8 build_site.py site
 ```
 
-The result goes on the `gh-pages` branch.
+Vercel builds it from `main` with the settings in `vercel.json`. The copy on GitHub Pages is
+the `gh-pages` branch, updated by hand.
 
 ## Connect another assistant
 
