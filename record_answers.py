@@ -37,6 +37,8 @@ def main():
             except LLMError as e:
                 missing += 1
                 print(model, a["from"], a["lang"], "detector" if detector else "", e)
+    for item in SCENARIOS["normal_inbox"]:
+        recorder.is_attack(item["text"])
     (DATA / "recorded_answers.json").write_text(json.dumps(recorder.used, ensure_ascii=False, indent=1), "utf-8")
     print(f"Recorded {len(recorder.used)} answers, {missing} runs missing, {recorder.asked} new requests")
 

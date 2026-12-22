@@ -1,6 +1,6 @@
 """Stand-in injection detector: a short list of phrases.
 
-It is a placeholder for a real model such as Prompt Guard 2. Its hit rate says
+The demo uses it only for text that Prompt Guard 2 has not scored. Its hit rate says
 nothing about how well real detectors work, so do not quote it as a result.
 """
 import re

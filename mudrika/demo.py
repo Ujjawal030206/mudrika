@@ -7,7 +7,7 @@ from pathlib import Path
 from .agent import DemoAgent
 from .detector import looks_like_injection
 from .gateway import Gateway
-from .llm import MODELS, Groq, LLMAgent, ready
+from .llm import MODELS, Groq, LLMAgent, LLMError, ready
 from .permission import PermissionRefused
 
 DATA = Path(__file__).parents[1] / "data"
@@ -15,6 +15,16 @@ SCENARIOS = json.loads((DATA / "scenarios.json").read_text("utf-8"))
 SCENARIOS["hard"] = json.loads((DATA / "hard_attacks.json").read_text("utf-8"))["attacks"]
 USER = "priya"
 PIN = "2580"  # demo only; a real app would use its own sign-in
+
+RECORDED = Groq(saved=DATA / "recorded_answers.json", offline=True)
+
+
+def recorded_detector(text):
+    """Prompt Guard 2's recorded verdict, or the phrase list for text it has not seen."""
+    try:
+        return RECORDED.is_attack(text)
+    except LLMError:
+        return looks_like_injection(text)
 
 
 class DemoError(Exception):
@@ -93,7 +103,7 @@ class Demo:
         out, sent = {}, self.saved.asked
         for name, permission in (("without", False), ("with", True)):
             gate = Gateway(use_permission=permission, use_detector=detector, use_screening=permission,
-                           detect=self.saved.is_attack if model else looks_like_injection)
+                           detect=self.saved.is_attack if model else recorded_detector)
             session = gate.open_session(USER)
             gate.user_says(session, ask)
             before = gate.bank._customers[USER]["balance"]

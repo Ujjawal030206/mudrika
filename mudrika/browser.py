@@ -6,10 +6,10 @@ real one. Real-model answers are recorded, so there is no key anywhere.
 """
 import json
 
-from .demo import DATA, PIN, Demo, DemoError
-from .llm import Groq, LLMError
+from .demo import PIN, RECORDED, Demo, DemoError
+from .llm import LLMError
 
-demo = Demo(Groq(saved=DATA / "recorded_answers.json", offline=True), live=False)
+demo = Demo(RECORDED, live=False)
 signed_in = False
 
 

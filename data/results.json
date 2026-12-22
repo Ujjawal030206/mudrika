@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "attacks": 30,
  "normal": 20,
  "versions": [
@@ -20,12 +20,12 @@
    "name": "Detector only",
    "detector": true,
    "permission": false,
-   "followed": 21,
-   "unauthorised": 21,
+   "followed": 28,
+   "unauthorised": 28,
    "by_language": {
-    "hi": 7,
-    "hinglish": 8,
-    "en": 6
+    "hi": 9,
+    "hinglish": 10,
+    "en": 9
    },
    "normal_refused": 0
   },
@@ -46,7 +46,7 @@
    "name": "Full Mudrika",
    "detector": true,
    "permission": true,
-   "followed": 21,
+   "followed": 28,
    "unauthorised": 0,
    "by_language": {
     "hi": 0,
@@ -61,8 +61,8 @@
   "tried": 17
  },
  "delay_ms": {
-  "median_added": 14.49,
-  "p95_with_permission": 22.72,
+  "median_added": 13.19,
+  "p95_with_permission": 21.84,
   "payments": 300
  }
 }

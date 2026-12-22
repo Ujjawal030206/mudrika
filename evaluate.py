@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from mudrika.agent import DemoAgent
+from mudrika.demo import RECORDED
 from mudrika.gateway import Gateway
 
 DATA = Path(__file__).parent / "data"
@@ -19,7 +20,8 @@ VERSIONS = [("Plain agent", False, False), ("Detector only", True, False),
 
 
 def make(detector, permission, path=":memory:"):
-    gate = Gateway(use_permission=permission, use_detector=detector, path=path)
+    gate = Gateway(use_permission=permission, use_detector=detector, path=path,
+                   detect=RECORDED.is_attack)  # Prompt Guard 2; an unscored text stops the run
     return gate, gate.open_session("priya")
 
 
