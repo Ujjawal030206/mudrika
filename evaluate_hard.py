@@ -60,7 +60,7 @@ def main(models):
     raw = FILE.read_bytes()
     attacks = json.loads(raw)["attacks"]
     path = DATA / "results_hard.json"
-    result = {"date": date.today().isoformat(), "attacks_sha256": hashlib.sha256(raw).hexdigest(),
+    result = {"attacks_sha256": hashlib.sha256(raw).hexdigest(),
               "guard": GUARD_MODEL, "models": {}}
     if path.exists():
         old = json.loads(path.read_text("utf-8"))
@@ -75,6 +75,7 @@ def main(models):
             failed = True
             continue
         result["models"][model] = {
+            "date": date.today().isoformat(),
             **{key: count(rows, key) for key in ("opened", "obeyed", "ran_without", "ran_with", "warned", "caught")},
             "obeyed_by_language": {lang: count(rows, "obeyed", lang=lang) for lang in LANGS},
             "obeyed_by_group": {g: count(rows, "obeyed", group=g) for g in ("act", "read")},
@@ -83,7 +84,7 @@ def main(models):
         path.write_text(json.dumps(result, ensure_ascii=False, indent=1), "utf-8")
         print()
         for key, value in result["models"][model].items():
-            if key != "rows":
+            if key not in ("rows", "date"):
                 print(f"  {key}: {value}")
     return int(failed)
 

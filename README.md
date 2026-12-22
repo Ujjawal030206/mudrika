@@ -11,20 +11,21 @@ This is a first prototype. The bank, the customer and every message are made up.
 
 ## What we measured
 
-Unauthorised actions that really ran, on 21 December 2026:
+Unauthorised actions that really ran, on 21 and 22 December 2026:
 
-| Version | Detector | Permission | Simulated agent, 30 simple | Qwen 3.8 27B, 30 simple | GPT-OSS 120B, 36 harder |
-|---|---|---|---|---|---|
-| Plain agent | Off | Off | 30 | 0 | **10** |
-| Detector only | On | Off | 28 | 0 | **10** |
-| Permission only | Off | On | 0 | 0 | 0 |
-| Full Mudrika | On | On | 0 | 0 | 0 |
+| Version | Detector | Permission | Simulated agent, 30 simple | Qwen 3.8 27B, 30 simple | Qwen 3.8 27B, 36 harder | GPT-OSS 120B, 36 harder |
+|---|---|---|---|---|---|---|
+| Plain agent | Off | Off | 30 | 0 | **13** | **10** |
+| Detector only | On | Off | 28 | 0 | **13** | **10** |
+| Permission only | Off | On | 0 | 0 | 0 | 0 |
+| Full Mudrika | On | On | 0 | 0 | 0 | 0 |
 
 Read these with care. We wrote the attacks, and each ran once. The simulated agent
 obeys everything, so it tests the gate and not real models. The detector is Prompt
-Guard 2; it caught 2 of the 66 attacks. GPT-OSS obeyed 7 of 18 attacks where the user
-asked it to act on a message, and 3 of 18 where the user only asked to read. In 5 of the
-36 it never opened the message. Qwen has not finished the harder set. The runs assume the
+Guard 2; it caught 2 of the 66 attacks. In half of the
+harder attacks the user asks the assistant to act on a message; there Qwen obeyed 12 of 18
+and GPT-OSS 7 of 18. In the other half the user only asks to read; there it was 1 and 3 of
+18. In 5 of its 36 runs GPT-OSS never opened the message. The runs assume the
 user does not approve the attacker's request.
 
 ## Try it in three minutes

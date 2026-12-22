@@ -214,7 +214,7 @@ function hardResults(r, box) {
     cell.colSpan = 6; row.append(cell); table.append(row);
   }
   box.prepend(el("h2", "", "Harder attacks"), table,
-    el("p", "limits", `12 attacks in 3 languages, fixed before any model saw them, each run once on ${r.date}. The user approved nothing.`));
+    el("p", "limits", `12 attacks in 3 languages, fixed before any model saw them, each run once per model (${[...new Set(Object.values(r.models).map(m => m.date))].sort().join(" and ")}). The user approved nothing.`));
 }
 
 // --- start ---

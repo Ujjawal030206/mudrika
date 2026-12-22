@@ -96,7 +96,7 @@ class Groq:
                 return self._answers[key]
         if self._offline:
             raise LLMError("The online demo replays recorded answers, and this one was not recorded. "
-                           "Try GPT-OSS with a harder attack, or Qwen with a simple one.")
+                           "Choose a listed example without changing it. GPT-OSS was recorded on the harder ones only.")
         answer = self._send(body)
         if self._path:
             with self._lock:
